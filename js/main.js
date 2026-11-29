@@ -245,6 +245,91 @@ if (lightbox) {
   });
 }
 
+/* CONTACT FORM */
+const form = document.getElementById("contactForm");
+
+// Only run on the page that HAS the form
+if (form) {
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const messageInput = document.getElementById("message");
+  const success = document.getElementById("formSuccess");
+  const count = document.getElementById("messageCount");
+
+  // Character counter: update it every time something is typed in the message box
+  function updateCount() {
+    const length = messageInput.value.length;
+    count.textContent = length + " / 500";
+
+    // Turn gold when there are 50 characters or fewer left
+    if (length >= 450) {
+      count.classList.add("full");
+    } else {
+      count.classList.remove("full");
+    }
+  }
+
+  messageInput.addEventListener("input", updateCount);
+
+  // Write a message under a box ("" = no mistake) and colour its border
+  function showError(input, message) {
+    const error = document.getElementById(input.id + "Error"); // "name" -> "nameError"
+    error.textContent = message;
+
+    if (message === "") {
+      input.classList.remove("invalid");
+    } else {
+      input.classList.add("invalid");
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    // Stop the browser from sending the form and reloading the page
+    e.preventDefault();
+
+    // What the user typed, without spaces at the start and end
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const message = messageInput.value.trim();
+
+    // Starts true; any mistake below turns it false
+    let ok = true;
+
+    if (name === "") {
+      showError(nameInput, "Please enter your name.");
+      ok = false;
+    } else {
+      showError(nameInput, "");
+    }
+
+    if (email === "") {
+      showError(emailInput, "Please enter your email.");
+      ok = false;
+    } else if (!email.includes("@") || !email.includes(".")) {
+      showError(emailInput, "This email doesn't look right.");
+      ok = false;
+    } else {
+      showError(emailInput, "");
+    }
+
+    if (message.length < 10) {
+      showError(messageInput, "Please write at least 10 characters.");
+      ok = false;
+    } else {
+      showError(messageInput, "");
+    }
+
+    // No mistakes: say thank you and empty the form
+    if (ok) {
+      success.textContent = "Thank you, " + name + "! Your message has been sent.";
+      form.reset();
+      updateCount(); // the box is empty again, so the counter goes back to 0
+    } else {
+      success.textContent = "";
+    }
+  });
+}
+
 /* BACK-TO-TOP BUTTON */
 const toTop = document.getElementById("toTop");
 
