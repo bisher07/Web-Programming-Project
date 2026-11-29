@@ -1005,6 +1005,99 @@ p {
   box-shadow: 0 0 0 6px rgba(182, 154, 98, 0.45);
 }
 
+/* FIGURES (figures page) */
+/* 4 cards in each row */
+.people {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* A short way of writing 1fr 4 times */
+  gap: 24px;
+}
+
+/* The photo is a button: remove the normal button look */
+.person__photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+  /* a magnifying-glass cursor */
+  overflow: hidden;
+  /* hide the part of the photo that grows past the edges on hover */
+}
+
+/* Keep faces in view when the photo is cropped */
+.person__photo img {
+  object-position: center top;
+  transition: transform 0.6s;
+}
+
+/* Hover: the photo zooms in a little */
+.person__photo:hover img {
+  transform: scale(1.05);
+}
+
+/* LIGHTBOX */
+/* A dark layer that covers the whole screen */
+.lightbox {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 200;
+  /* above the header (100) and the back-to-top button (90) */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 40px;
+  background: rgba(17, 17, 15, 0.95);
+  /* hidden at first (the same trick as the back-to-top button) */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* JavaScript adds .open to show it */
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* The arrow buttons must not get squashed by the photo */
+.lightbox__btn {
+  flex-shrink: 0;
+}
+
+/* Close button in the top-right corner */
+.lightbox__close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.lightbox__figure {
+  max-width: 700px;
+  text-align: center;
+}
+
+/* The big photo: never taller than 75% of the screen */
+.lightbox__figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: 0 auto 16px;
+  border: 1px solid var(--line-gold);
+}
+
+.lightbox__figure figcaption {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--parchment);
+}
+
 /* SMALL SCREENS (1100px wide or less) */
 @media (max-width: 1100px) {
 
@@ -1112,5 +1205,28 @@ p {
   .event:nth-child(even)::before {
     left: 0;
     right: auto;
+  }
+
+  /* Figures: 2 cards in each row.
+     minmax(0, 1fr) = the columns may shrink below their longest word,
+     so both columns stay exactly the same width */
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* Smaller text and padding inside the narrow cards */
+  .person .slide__body {
+    padding: 16px;
+  }
+
+  .person h3 {
+    font-size: 1.4rem;
+  }
+
+  /* Lightbox: less space around the photo */
+  .lightbox {
+    gap: 8px;
+    padding: 16px;
   }
 }

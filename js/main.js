@@ -158,6 +158,93 @@ moreBtns.forEach((btn) => {
   });
 });
 
+/* FIGURES LIGHTBOX */
+const lightbox = document.getElementById("lightbox");
+
+// Only run on the page that HAS a lightbox (like the slider check)
+if (lightbox) {
+  const photos = document.querySelectorAll(".person__photo");
+  const lbImg = document.getElementById("lbImg");
+  const lbCaption = document.getElementById("lbCaption");
+  const lbClose = document.getElementById("lbClose");
+  const lbPrev = document.getElementById("lbPrev");
+  const lbNext = document.getElementById("lbNext");
+
+  // The number of the portrait that is open now (0 = the first one)
+  let current = 0;
+
+  // Put portrait number "index" into the lightbox
+  function showPhoto(index) {
+    const img = photos[index].querySelector("img"); // the <img> inside that button
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCaption.textContent = img.alt;                // the alt text doubles as the caption
+    current = index;                                // remember which one is open
+  }
+
+  function openLightbox(index) {
+    showPhoto(index);
+    lightbox.classList.add("open");
+    lbClose.focus();  // move the keyboard focus into the lightbox
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    photos[current].focus();  // give the focus back to the portrait we came from
+  }
+
+  function nextPhoto() {
+    let index = current + 1;
+    if (index >= photos.length) {
+      index = 0;  // after the last one, go back to the first
+    }
+    showPhoto(index);
+  }
+
+  function prevPhoto() {
+    let index = current - 1;
+    if (index < 0) {
+      index = photos.length - 1;  // before the first one, go to the last
+    }
+    showPhoto(index);
+  }
+
+  // Click a portrait: open the lightbox with THAT portrait.
+  // forEach also gives us each item's position in the list (index).
+  photos.forEach((photo, index) => {
+    photo.addEventListener("click", () => {
+      openLightbox(index);
+    });
+  });
+
+  lbClose.addEventListener("click", closeLightbox);
+  lbNext.addEventListener("click", nextPhoto);
+  lbPrev.addEventListener("click", prevPhoto);
+
+  // Click the dark background (not the photo or a button): close
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  // Keyboard: Esc closes, the arrow keys move left and right
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) {
+      return;  // lightbox closed: ignore the keys
+    }
+    if (e.key === "Escape") {
+      closeLightbox();
+    }
+    if (e.key === "ArrowRight") {
+      nextPhoto();
+    }
+    if (e.key === "ArrowLeft") {
+      prevPhoto();
+    }
+  });
+}
+
 /* BACK-TO-TOP BUTTON */
 const toTop = document.getElementById("toTop");
 
