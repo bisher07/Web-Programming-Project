@@ -58,110 +58,243 @@
     <!-- PAGE TITLE -->
     <section class="page-hero container">
       <p class="eyebrow">Timeline</p>
-      <h1>Five thousand years <em>in one table</em></h1>
+      <h1>Five thousand years <em>on one line</em></h1>
       <p>The key moments of human history, from the first written words to the World Wide Web.</p>
     </section>
 
-    <!-- TIMELINE TABLE -->
+    <!-- TIMELINE -->
     <section class="section container">
-      <!-- The wrapper lets the table scroll sideways on small screens -->
-      <div class="table-wrap">
-        <table class="table">
-          <caption>Key moments in human history</caption>
-
-          <!-- Table head: the column titles -->
-          <thead>
-            <tr>
-              <th scope="col">Year</th>
-              <th scope="col">Event</th>
-              <th scope="col">Place</th>
-              <th scope="col">Era</th>
-            </tr>
-          </thead>
-
-          <!-- Table body: one <tr> (row) per event -->
-          <tbody>
-            <tr>
-              <td>c. 3200 BC</td>
-              <td>Writing is invented (cuneiform)</td>
-              <td>Mesopotamia</td>
-              <td>Ancient</td>
-            </tr>
-            <tr>
-              <td>c. 2560 BC</td>
-              <td>The Great Pyramid of Giza is completed</td>
-              <td>Egypt</td>
-              <td>Ancient</td>
-            </tr>
-            <tr>
-              <td>776 BC</td>
-              <td>The first Olympic Games</td>
-              <td>Greece</td>
-              <td>Classical</td>
-            </tr>
-            <tr>
-              <td>27 BC</td>
-              <td>Augustus becomes the first Roman emperor</td>
-              <td>Rome</td>
-              <td>Classical</td>
-            </tr>
-            <tr>
-              <td>AD 476</td>
-              <td>The Western Roman Empire falls</td>
-              <td>Europe</td>
-              <td>Medieval</td>
-            </tr>
-            <tr>
-              <td>1206</td>
-              <td>Genghis Khan unites the Mongol tribes</td>
-              <td>Mongolia</td>
-              <td>Medieval</td>
-            </tr>
-            <tr>
-              <td>c. 1440</td>
-              <td>Gutenberg builds his printing press</td>
-              <td>Germany</td>
-              <td>Renaissance</td>
-            </tr>
-            <tr>
-              <td>1492</td>
-              <td>Columbus reaches the Americas</td>
-              <td>Caribbean</td>
-              <td>Renaissance</td>
-            </tr>
-            <tr>
-              <td>1687</td>
-              <td>Newton publishes his laws of motion</td>
-              <td>England</td>
-              <td>Renaissance</td>
-            </tr>
-            <tr>
-              <td>1769</td>
-              <td>James Watt patents his steam engine</td>
-              <td>Britain</td>
-              <td>Industrial</td>
-            </tr>
-            <tr>
-              <td>1903</td>
-              <td>The Wright brothers make the first powered flight</td>
-              <td>USA</td>
-              <td>Modern</td>
-            </tr>
-            <tr>
-              <td>1969</td>
-              <td>The first humans walk on the Moon</td>
-              <td>The Moon</td>
-              <td>Modern</td>
-            </tr>
-            <tr>
-              <td>1989</td>
-              <td>Tim Berners-Lee proposes the World Wide Web</td>
-              <td>Switzerland</td>
-              <td>Modern</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- Filter buttons -->
+      <div class="filters">
+        <button class="btn btn--light filter active" data-era="all">All</button>
+        <button class="btn btn--light filter" data-era="ancient">Ancient</button>
+        <button class="btn btn--light filter" data-era="medieval">Medieval</button>
+        <button class="btn btn--light filter" data-era="renaissance">Renaissance</button>
+        <button class="btn btn--light filter" data-era="modern">Modern</button>
       </div>
+
+      <!-- <ol>, because the order of the events matters -->
+      <ol class="timeline">
+        <li class="event" data-era="ancient">
+          <div class="event__card">
+            <span class="event__year">c. 3200 BC</span>
+            <h3>Writing is invented</h3>
+            <p>Scribes press wedge-shaped signs (cuneiform) into wet clay.</p>
+            <!-- Hidden until "Read more" is clicked -->
+            <div class="event__more">
+              <!-- loading="lazy": the photo only downloads when it is shown -->
+              <img src="assets/images/discoveries/writing.jpg"
+                alt="The Code of Hammurabi, a stone covered in cuneiform writing" loading="lazy">
+              <p>At first, writing was used to keep records of grain, sheep and taxes. Over time scribes also used it
+                for laws, letters and stories such as the Epic of Gilgamesh.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">Mesopotamia</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="ancient">
+          <div class="event__card">
+            <span class="event__year">c. 2560 BC</span>
+            <h3>The Great Pyramid is completed</h3>
+            <p>The tomb of the pharaoh Khufu, the tallest building on Earth for almost 4,000 years.</p>
+            <div class="event__more">
+              <img src="assets/images/civilizations/egypt.jpg" alt="The pyramids of Giza in Egypt" loading="lazy">
+              <p>It was built from about 2.3 million stone blocks and stood 146 metres tall. Its four sides line up
+                almost perfectly with north, south, east and west.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">Egypt</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="ancient">
+          <div class="event__card">
+            <span class="event__year">776 BC</span>
+            <h3>The first Olympic Games</h3>
+            <p>Athletes from the Greek city-states compete at Olympia in honour of Zeus.</p>
+            <div class="event__more">
+              <img src="assets/images/timeline/olympia.jpg"
+                alt="The stone tunnel leading into the ancient stadium at Olympia" loading="lazy">
+              <p>The only event at the first games was a foot race of about 192 metres. Wars between the city-states
+                stopped during the games so athletes could travel safely.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">Greece</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="ancient">
+          <div class="event__card">
+            <span class="event__year">27 BC</span>
+            <h3>Augustus becomes emperor</h3>
+            <p>The Roman Republic ends and Rome gets its first emperor.</p>
+            <div class="event__more">
+              <img src="assets/images/timeline/augustus.jpg" alt="The marble statue of Augustus of Prima Porta"
+                loading="lazy">
+              <p>Octavian, the adopted son of Julius Caesar, won the civil wars and took the name Augustus. His rule
+                began two centuries of peace known as the Pax Romana.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">Rome</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="medieval">
+          <div class="event__card">
+            <span class="event__year">AD 476</span>
+            <h3>The Western Roman Empire falls</h3>
+            <p>The last emperor in the West is removed, the usual start of the Middle Ages.</p>
+            <div class="event__more">
+              <img src="assets/images/civilizations/rome.jpg" alt="The ruins of the Colosseum in Rome" loading="lazy">
+              <p>The Germanic leader Odoacer removed the young emperor Romulus Augustulus. The Eastern Roman Empire,
+                ruled from Constantinople, lasted almost a thousand years longer.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">Europe</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="medieval">
+          <div class="event__card">
+            <span class="event__year">1206</span>
+            <h3>Genghis Khan unites the Mongols</h3>
+            <p>The start of the largest land empire in history.</p>
+            <div class="event__more">
+              <img src="assets/images/timeline/genghis.jpg" alt="A Yuan dynasty portrait of Genghis Khan"
+                loading="lazy">
+              <p>A great council of Mongol leaders gave Temüjin the title Genghis Khan. His armies of horse archers went
+                on to conquer land from China to Persia.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">Mongolia</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="renaissance">
+          <div class="event__card">
+            <span class="event__year">c. 1440</span>
+            <h3>The printing press</h3>
+            <p>Gutenberg's movable type makes books cheap and fast to copy.</p>
+            <div class="event__more">
+              <img src="assets/images/discoveries/printing.jpg" alt="A Gutenberg Bible, one of the first printed books"
+                loading="lazy">
+              <p>Before the press, every book was copied by hand and could take months to finish. Within fifty years,
+                millions of printed books were spreading new ideas across Europe.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">Germany</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="renaissance">
+          <div class="event__card">
+            <span class="event__year">1492</span>
+            <h3>Columbus reaches the Americas</h3>
+            <p>The first lasting contact between Europe and the Americas.</p>
+            <div class="event__more">
+              <img src="assets/images/timeline/columbus.jpg" alt="A portrait said to show Christopher Columbus"
+                loading="lazy">
+              <p>Columbus sailed west from Spain hoping to reach Asia. Instead he landed on an island in the Bahamas,
+                opening the way for European exploration and conquest.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">Caribbean</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="renaissance">
+          <div class="event__card">
+            <span class="event__year">1687</span>
+            <h3>Newton's laws of motion</h3>
+            <p>One set of rules explains both falling apples and moving planets.</p>
+            <div class="event__more">
+              <img src="assets/images/figures/newton.jpg" alt="Portrait of Isaac Newton" loading="lazy">
+              <p>In his book Principia, Newton described three laws of motion and the law of gravity. The same rules
+                explained the fall of an apple and the orbit of the Moon.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">England</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="modern">
+          <div class="event__card">
+            <span class="event__year">1769</span>
+            <h3>Watt's steam engine</h3>
+            <p>A better steam engine powers the factories of the Industrial Revolution.</p>
+            <div class="event__more">
+              <img src="assets/images/eras/industrial.jpg"
+                alt="Turner's painting Rain, Steam and Speed, showing a steam train" loading="lazy">
+              <p>Watt added a separate condenser, so his engine needed far less coal. Steam engines soon drove mills,
+                mines and, later, railways.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">Britain</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="modern">
+          <div class="event__card">
+            <span class="event__year">1903</span>
+            <h3>The first powered flight</h3>
+            <p>The Wright brothers fly for 12 seconds at Kitty Hawk.</p>
+            <div class="event__more">
+              <img src="assets/images/timeline/flight.jpg"
+                alt="The Wright Flyer leaving the ground at Kitty Hawk in 1903" loading="lazy">
+              <p>Orville Wright flew 37 metres on the first try. By the end of the day, the brothers' longest flight had
+                lasted 59 seconds.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">USA</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="modern">
+          <div class="event__card">
+            <span class="event__year">1969</span>
+            <h3>Humans walk on the Moon</h3>
+            <p>Neil Armstrong and Buzz Aldrin land with Apollo 11.</p>
+            <div class="event__more">
+              <img src="assets/images/timeline/moon.jpg" alt="Buzz Aldrin standing on the Moon" loading="lazy">
+              <p>About 600 million people watched on television. Armstrong's first words on the surface were: “That's
+                one small step for man, one giant leap for mankind.”</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">The Moon</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+        <li class="event" data-era="modern">
+          <div class="event__card">
+            <span class="event__year">1989</span>
+            <h3>The World Wide Web</h3>
+            <p>Tim Berners-Lee proposes a way to link documents across the internet.</p>
+            <div class="event__more">
+              <img src="assets/images/discoveries/internet.jpg"
+                alt="A 1982 map of ARPANET, the network that grew into the internet" loading="lazy">
+              <p>Working at CERN, Berners-Lee invented web pages, links and the first web browser. In 1993 CERN made the
+                web free for everyone to use.</p>
+            </div>
+            <div class="event__foot">
+              <span class="event__place">Switzerland</span>
+              <button class="event__btn" aria-expanded="false">Read more</button>
+            </div>
+          </div>
+        </li>
+      </ol>
     </section>
   </main>
 

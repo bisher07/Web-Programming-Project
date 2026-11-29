@@ -642,7 +642,6 @@ p {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-
 /* PAGE TITLE (top of every page except home) */
 .page-hero {
   padding-top: 100px;
@@ -661,6 +660,196 @@ p {
 .page-hero p {
   max-width: 560px;
   color: var(--muted);
+}
+
+/* TIMELINE (timeline page) */
+/* The filter buttons: one centred row that may wrap */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 70px;
+}
+
+/* A <button> does not use the page font on its own */
+.filter {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* The selected filter is filled gold */
+.filter.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg);
+}
+
+.timeline {
+  list-style: none;
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* The gold line down the middle */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line-gold);
+}
+
+/* One event: half the width, on the left of the line */
+.event {
+  position: relative;
+  width: 50%;
+  padding-right: 48px;
+  margin-bottom: 32px;
+  /* hidden and pushed 40px left until it is scrolled to */
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+
+/* Every second event moves to the right of the line */
+.event:nth-child(even) {
+  margin-left: 50%;
+  padding-right: 0;
+  padding-left: 48px;
+  /* comes in from the right instead */
+  transform: translateX(40px);
+}
+
+/* JavaScript adds .show when the event is on screen: it slides into place */
+.event.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* The gold dot that sits on the line */
+.event::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(182, 154, 98, 0.25);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Hover: the dot glows */
+.event:hover::before {
+  background: var(--ivory);
+  box-shadow: 0 0 0 6px rgba(182, 154, 98, 0.45);
+}
+
+/* On the right-side events the dot is on their left edge */
+.event:nth-child(even)::before {
+  right: auto;
+  left: -6px;
+}
+
+/* JavaScript adds .hidden to events the filter doesn't show */
+.event.hidden {
+  display: none;
+}
+
+/* The box with the text */
+.event__card {
+  padding: 24px 28px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+/* Hover: the card lifts up a little and gets a gold border */
+.event__card:hover {
+  border-color: var(--line-gold);
+  transform: translateY(-4px);
+}
+
+/* display: block because a <span> is inline */
+.event__year {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.event__card h3 {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--parchment);
+  margin-bottom: 8px;
+}
+
+.event__card p {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* The extra part (photo + longer text): hidden at first */
+.event__more {
+  display: none;
+}
+
+/* JavaScript adds .open to the event when "Read more" is clicked */
+.event.open .event__more {
+  display: block;
+}
+
+.event__more img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center top;
+  /* keep faces in view on tall portraits */
+  margin: 8px 0 16px;
+}
+
+/* Bottom row: the place on the left, the button on the right */
+.event__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* The place: small uppercase label */
+.event__place {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* "Read more" button: looks like a small text link */
+.event__btn {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--line-gold);
+  padding: 2px 0;
+  font-family: inherit;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.event__btn:hover {
+  color: var(--gold);
 }
 
 /* TABLE */
@@ -703,14 +892,6 @@ p {
 .table td {
   padding: 16px 18px;
   border-bottom: 1px solid var(--line);
-}
-
-/* First column (the year): big serif gold text */
-.table td:first-child {
-  font-family: var(--font-heading);
-  font-size: 1.3rem;
-  color: var(--gold);
-  white-space: nowrap;
 }
 
 /* Zebra stripes: every even row gets a slightly lighter background */
@@ -906,5 +1087,30 @@ p {
   /* Map page: the card goes under the map */
   .map-layout {
     grid-template-columns: 1fr;
+  }
+
+  /* Timeline: one column, with the line on the left */
+  .timeline::before {
+    left: 6px;
+  }
+
+  .event,
+  .event:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 40px;
+    padding-right: 0;
+    transform: translateY(30px);
+    /* slide up, not sideways (sideways would stick out of the phone screen) */
+  }
+
+  .event.show {
+    transform: none;
+  }
+
+  .event::before,
+  .event:nth-child(even)::before {
+    left: 0;
+    right: auto;
   }
 }

@@ -83,6 +83,81 @@ pins.forEach((pin) => {
   });
 });
 
+/* TIMELINE FILTERS */
+// All the filter buttons and all the events on the page
+const filters = document.querySelectorAll(".filter");
+const events = document.querySelectorAll(".event");
+
+// Give EVERY filter button the same click function
+filters.forEach((filter) => {
+  filter.addEventListener("click", () => {
+    // Which era this button shows ("all", "ancient", "medieval"...)
+    const era = filter.dataset.era;
+
+    // Check every event: show it if it matches, hide it if not
+    events.forEach((item) => {
+      if (era === "all" || item.dataset.era === era) {
+        item.classList.remove("hidden");
+      } else {
+        item.classList.add("hidden");
+      }
+    });
+
+    // Only the clicked button should be highlighted
+    filters.forEach((otherFilter) => {
+      otherFilter.classList.remove("active");
+    });
+    filter.classList.add("active");
+
+    // Events that just appeared may already be on screen: reveal them
+    revealEvents();
+  });
+});
+
+/* TIMELINE: FADE IN ON SCROLL */
+// Add .show to every event whose top has come up into the screen
+function revealEvents() {
+  events.forEach((item) => {
+    // How far the top of the event is from the top of the screen (in px)
+    const top = item.getBoundingClientRect().top;
+
+    // window.innerHeight = the height of the screen.
+    // "- 80" = wait until the event is 80px inside the screen
+    if (top < window.innerHeight - 80) {
+      item.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealEvents);
+
+// Check once when the page loads (for the events already on screen)
+revealEvents();
+
+/* TIMELINE: READ MORE */
+const moreBtns = document.querySelectorAll(".event__btn");
+
+moreBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    // closest() goes UP from the button to the <li class="event"> around it
+    const item = btn.closest(".event");
+
+    // Open it, or close it if it is already open
+    item.classList.toggle("open");
+
+    // Is it open now? (true or false)
+    const isOpen = item.classList.contains("open");
+
+    // Tell screen readers, and change the button text
+    btn.setAttribute("aria-expanded", isOpen);
+    if (isOpen) {
+      btn.textContent = "Close";
+    } else {
+      btn.textContent = "Read more";
+    }
+  });
+});
+
 /* BACK-TO-TOP BUTTON */
 const toTop = document.getElementById("toTop");
 

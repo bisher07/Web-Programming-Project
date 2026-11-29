@@ -44,3 +44,9 @@ Poster images in `images/home/*-poster.jpg` are frames taken from these videos.
 | `images/figures/leonardo.jpg` | [Leonardo da Vinci - presumed self-portrait - WGA12798.jpg](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg) | Leonardo da Vinci | Public domain |
 | `images/figures/newton.jpg` | [Portrait of Sir Isaac Newton, 1689.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg) | Godfrey Kneller | Public domain |
 | `images/home/intro-sphinx.jpg` | [The Great Sphinx, Pyramids of Gizeh-1839) by David Roberts, RA.jpg](https://commons.wikimedia.org/wiki/File:The_Great_Sphinx,_Pyramids_of_Gizeh-1839)_by_David_Roberts,_RA.jpg) | David Roberts | Public domain |
+| `images/timeline/augustus.jpg` | [Statue-Augustus.jpg](https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg) | Till Niermann | Public domain |
+| `images/timeline/columbus.jpg` | [Portrait of a Man, Said to be Christopher Columbus.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_a_Man,_Said_to_be_Christopher_Columbus.jpg) | Sebastiano del Piombo | Public domain |
+| `images/timeline/flight.jpg` | [First flight2.jpg](https://commons.wikimedia.org/wiki/File:First_flight2.jpg) | John T. Daniels | Public domain |
+| `images/timeline/genghis.jpg` | [YuanEmperorAlbumGenghisPortrait.jpg](https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg) | Unknown Yuan dynasty artist | Public domain |
+| `images/timeline/moon.jpg` | [Aldrin Apollo 11 original.jpg](https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg) | NASA / Neil Armstrong | Public domain |
+| `images/timeline/olympia.jpg` | [Picture that I took in Olimpia (entance to stadium).jpg](https://commons.wikimedia.org/wiki/File:Picture_that_I_took_in_Olimpia_(entance_to_stadium).jpg) | Asier Barre | CC BY-SA 4.0 |
