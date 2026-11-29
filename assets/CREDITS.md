@@ -22,6 +22,7 @@ Poster images in `images/home/*-poster.jpg` are frames taken from these videos.
 | `images/civilizations/maya.jpg` | [El Castillo Stitch 2008 Edit 2.jpg](https://commons.wikimedia.org/wiki/File:El_Castillo_Stitch_2008_Edit_2.jpg) | Fcb981 | CC BY-SA 3.0 |
 | `images/civilizations/mesopotamia.jpg` | [Ziggurat of Ur Site in Nasiriyah 19.jpg](https://commons.wikimedia.org/wiki/File:Ziggurat_of_Ur_Site_in_Nasiriyah_19.jpg) | Alli Khalil | CC BY-SA 4.0 |
 | `images/civilizations/rome.jpg` | [Colosseum of Rome, Italy.jpg](https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome,_Italy.jpg) | Wilfredor | CC0 |
+| `images/civilizations/world-map.png` | [BlankMap-Equirectangular.svg](https://commons.wikimedia.org/wiki/File:BlankMap-Equirectangular.svg) (cropped and recoloured) | Natural Earth data, Bjørn Sandvik | CC0 |
 | `images/discoveries/internet.jpg` | [ARPANET as of Jun 30, 1982 - BBN map - DSC00123.JPG](https://commons.wikimedia.org/wiki/File:ARPANET_as_of_Jun_30,_1982_-_BBN_map_-_DSC00123.JPG) | BBN Technologies, Cambridge, Massachusetts | Public domain |
 | `images/discoveries/printing.jpg` | [Gutenberg Bible, New York Public Library, USA. Pic 01.jpg](https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_New_York_Public_Library,_USA._Pic_01.jpg) | Joshua Keller | CC BY 2.0 |
 | `images/discoveries/steam.jpg` | [Stephenson's Rocket 7.jpg](https://commons.wikimedia.org/wiki/File:Stephenson%27s_Rocket_7.jpg) | Oxyman | CC BY 2.5 |

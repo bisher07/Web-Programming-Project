@@ -57,6 +57,32 @@ if (slider) {
   });
 }
 
+/* CIVILIZATIONS MAP */
+// All the pins on the page
+const pins = document.querySelectorAll(".pin");
+const mapImg = document.getElementById("mapImg");
+const mapName = document.getElementById("mapName");
+const mapDate = document.getElementById("mapDate");
+const mapText = document.getElementById("mapText");
+
+// Give EVERY pin the same click function
+pins.forEach((pin) => {
+  pin.addEventListener("click", () => {
+    // Copy this pin's data-... attributes into the card
+    mapImg.src = pin.dataset.img;
+    mapImg.alt = pin.dataset.alt;
+    mapName.textContent = pin.dataset.name;
+    mapDate.textContent = pin.dataset.date;
+    mapText.textContent = pin.dataset.text;
+
+    // Only the clicked pin should be highlighted
+    pins.forEach((otherPin) => {
+      otherPin.classList.remove("active");
+    });
+    pin.classList.add("active");
+  });
+});
+
 /* BACK-TO-TOP BUTTON */
 const toTop = document.getElementById("toTop");
 

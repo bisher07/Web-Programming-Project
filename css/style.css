@@ -671,7 +671,7 @@ p {
 
 .table {
   width: 100%;
-  min-width: 640px;
+  min-width: 860px;
   /* never squash smaller than this; scroll instead */
   border-collapse: collapse;
   /* one shared line between cells, not double lines */
@@ -723,14 +723,6 @@ p {
   background: rgba(182, 154, 98, 0.08);
 }
 
-/* CARD GRID (civilizations page) */
-.card-grid {
-  display: grid;
-  /* As many columns as fit */
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
-}
-
 /* Extra table rules for the comparison table */
 /* Header cells sit at the bottom of their space (for the rowspan cells) */
 .table thead th {
@@ -756,6 +748,80 @@ p {
 /* Space above the table section's footer */
 .table-section {
   padding-bottom: 120px;
+}
+
+/* MAP (civilizations page) */
+.map-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  align-items: center;
+}
+
+/* The card next to the map: a wider, shorter photo than the slider cards */
+.map-card img {
+  aspect-ratio: 3 / 2;
+}
+
+.map-wrap {
+  overflow-x: auto;
+}
+
+/* The positioned parent of the pins */
+.map {
+  position: relative;
+  min-width: 880px;
+  /* never smaller than this; scroll instead */
+}
+
+.map img {
+  display: block;
+  width: 100%;
+}
+
+/* A pin = a gold dot with the name under it */
+.pin {
+  position: absolute;
+  /* left/top come from the HTML */
+  transform: translate(-50%, -6px);
+  /* move it so the DOT sits exactly on the spot */
+  display: flex;
+  flex-direction: column;
+  /* dot on top, name below */
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* The dot */
+.pin::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(182, 154, 98, 0.25);
+  /* soft ring around the dot */
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Hover, or the pin that was clicked last */
+.pin:hover,
+.pin.active {
+  color: var(--gold);
+}
+
+.pin:hover::before,
+.pin.active::before {
+  background: var(--ivory);
+  box-shadow: 0 0 0 6px rgba(182, 154, 98, 0.45);
 }
 
 /* SMALL SCREENS (1100px wide or less) */
@@ -834,6 +900,11 @@ p {
 
   /* Footer: one column */
   .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Map page: the card goes under the map */
+  .map-layout {
     grid-template-columns: 1fr;
   }
 }

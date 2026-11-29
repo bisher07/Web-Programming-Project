@@ -62,60 +62,56 @@
       <p>Where they lived, how long they lasted, how they wrote, and what they left behind.</p>
     </section>
 
-    <!-- CARDS (same card style as the home page slider) -->
+    <!-- MAP: click a pin to see who lived there -->
     <section class="section container">
-      <div class="card-grid">
-        <article class="slide">
-          <img src="assets/images/civilizations/mesopotamia.jpg" alt="Ruins of an ancient Mesopotamian city">
-          <div class="slide__body">
-            <span class="slide__date">c. 3500 – 539 BC</span>
-            <h3>Mesopotamia</h3>
-            <p>The land between the Tigris and Euphrates rivers, where the first cities, the wheel and writing appeared.</p>
-          </div>
-        </article>
+      <p class="eyebrow">Where they lived</p>
+      <h2>Click a civilization <em>on the map</em></h2>
 
-        <article class="slide">
-          <img src="assets/images/civilizations/egypt.jpg" alt="The pyramids of Giza in Egypt">
-          <div class="slide__body">
-            <span class="slide__date">c. 3100 – 30 BC</span>
-            <h3>Egypt</h3>
-            <p>A kingdom built along the Nile, ruled by pharaohs for three thousand years and famous for its pyramids.</p>
-          </div>
-        </article>
+      <!-- Two columns: the map on the left, the card on the right -->
+      <div class="map-layout">
+        <!-- The wrapper scrolls sideways on phones (like the table) -->
+        <div class="map-wrap">
+          <!-- The map is the positioned parent; the pins sit on top of it -->
+          <div class="map">
+            <img src="assets/images/civilizations/world-map.png" alt="World map with the six civilizations marked">
 
-        <article class="slide">
-          <img src="assets/images/civilizations/maya.jpg" alt="A Maya stone pyramid in the jungle">
-          <div class="slide__body">
-            <span class="slide__date">c. 2000 BC – AD 1500</span>
-            <h3>Maya</h3>
-            <p>City-states in the rainforests of Central America, masters of astronomy and the calendar.</p>
+            <!-- One button per civilization.
+                 left/top = where it is on the map (in % so it scales with the image).
+                 data-... = the info the JavaScript shows when it is clicked. -->
+            <button class="pin active" style="left: 60.9%; top: 48.2%;"
+              data-img="assets/images/civilizations/mesopotamia.jpg" data-alt="Ruins of an ancient Mesopotamian city"
+              data-name="Mesopotamia" data-date="c. 3500 – 539 BC"
+              data-text="The land between the Tigris and Euphrates rivers, where the first cities, the wheel and writing appeared.">Mesopotamia</button>
+            <button class="pin" style="left: 56.0%; top: 51.2%;"
+              data-img="assets/images/civilizations/egypt.jpg" data-alt="The pyramids of Giza in Egypt"
+              data-name="Egypt" data-date="c. 3100 – 30 BC"
+              data-text="A kingdom built along the Nile, ruled by pharaohs for three thousand years and famous for its pyramids.">Egypt</button>
+            <button class="pin" style="left: 11.3%; top: 66.8%;"
+              data-img="assets/images/civilizations/maya.jpg" data-alt="A Maya stone pyramid in the jungle"
+              data-name="Maya" data-date="c. 2000 BC – AD 1500"
+              data-text="City-states in the rainforests of Central America, masters of astronomy and the calendar.">Maya</button>
+            <button class="pin" style="left: 86.8%; top: 43.8%;"
+              data-img="assets/images/civilizations/china.jpg" data-alt="The Great Wall of China"
+              data-name="Ancient China" data-date="c. 1600 BC – AD 220"
+              data-text="Dynasties along the Yellow River that gave the world paper, silk and the Great Wall.">Ancient China</button>
+            <button class="pin" style="left: 53.2%; top: 41.5%;"
+              data-img="assets/images/civilizations/greece.jpg" data-alt="The Parthenon in Athens"
+              data-name="Greece" data-date="c. 800 – 146 BC"
+              data-text="Independent city-states around the Aegean Sea, the birthplace of democracy, philosophy and theatre.">Greece</button>
+            <button class="pin" style="left: 49.1%; top: 36.7%;"
+              data-img="assets/images/civilizations/rome.jpg" data-alt="The Colosseum in Rome"
+              data-name="Rome" data-date="753 BC – AD 476"
+              data-text="One city on the Tiber that grew into an empire around the whole Mediterranean Sea.">Rome</button>
           </div>
-        </article>
+        </div>
 
-        <article class="slide">
-          <img src="assets/images/civilizations/china.jpg" alt="The Great Wall of China">
+        <!-- The card: shows Mesopotamia first, JavaScript changes it when a pin is clicked -->
+        <article class="slide map-card">
+          <img id="mapImg" src="assets/images/civilizations/mesopotamia.jpg" alt="Ruins of an ancient Mesopotamian city">
           <div class="slide__body">
-            <span class="slide__date">c. 1600 BC – AD 220</span>
-            <h3>Ancient China</h3>
-            <p>Dynasties along the Yellow River that gave the world paper, silk and the Great Wall.</p>
-          </div>
-        </article>
-
-        <article class="slide">
-          <img src="assets/images/civilizations/greece.jpg" alt="The Parthenon in Athens">
-          <div class="slide__body">
-            <span class="slide__date">c. 800 – 146 BC</span>
-            <h3>Greece</h3>
-            <p>Independent city-states around the Aegean Sea, the birthplace of democracy, philosophy and theatre.</p>
-          </div>
-        </article>
-
-        <article class="slide">
-          <img src="assets/images/civilizations/rome.jpg" alt="The Colosseum in Rome">
-          <div class="slide__body">
-            <span class="slide__date">753 BC – AD 476</span>
-            <h3>Rome</h3>
-            <p>One city on the Tiber that grew into an empire around the whole Mediterranean Sea.</p>
+            <span class="slide__date" id="mapDate">c. 3500 – 539 BC</span>
+            <h3 id="mapName">Mesopotamia</h3>
+            <p id="mapText">The land between the Tigris and Euphrates rivers, where the first cities, the wheel and writing appeared.</p>
           </div>
         </article>
       </div>
